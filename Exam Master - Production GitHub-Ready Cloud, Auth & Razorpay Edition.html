@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Master — 2,200+ Unique Bilingual Mock Tests | Your Success, Our Mission.</title>
+    <style>
+        /* ==================== 1. VIBRANT DESIGN TOKENS & RESET ==================== */
+        :root {
+            --violet: #7C3AED;
+            --violet-dark: #5B21B6;
+            --violet-soft: #F3E8FF;
+            --pink: #EC4899;
+            --pink-deep: #DB2777;
+            --pink-soft: #FCE7F3;
+            --green: #10B981;
+            --green-dark: #059669;
+            --green-soft: #ECFDF5;
+            --white: #FFFFFF;
+            --ink: #1E1B4B;
+            --muted: #64748B;
+            --grad-primary: linear-gradient(135deg, #7C3AED 0%, #DB2777 52%, #EC4899 100%);
+            --grad-violet: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 100%);
+            --grad-pink: linear-gradient(135deg, #DB2777 0%, #F43F5E 100%);
+            --grad-green: linear-gradient(135deg, #059669 0%, #10B981 100%);
+            --grad-surface: linear-gradient(135deg, #FDF8FF 0%, #FFF1F9 50%, #EFFDF6 100%);
+            --shadow-soft: 0 10px 30px -6px rgba(124, 58, 237, 0.12), 0 4px 12px -2px rgba(236, 72, 153, 0.08);
+            --shadow-glow: 0 10px 24px -4px rgba(219, 39, 119, 0.42);
+            --shadow-green: 0 10px 22px -4px rgba(16, 185, 129, 0.38);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--grad-surface);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        button, input, select, textarea { font-family: inherit; }
+
+        button {
+            cursor: pointer;
+            border: none;
+            transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        button:active { transform: scale(0.97); }
+        .hidden { display: none !important; }
+
+        /* ==================== 2. HEADER & STICKY NAVIGATION ==================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(14px);
+            border-bottom: 2px solid #FCE7F3;
+            box-shadow: 0 6px 24px rgba(124, 58, 237, 0.08);
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-badge {
+            width: 46px;
+            height: 56px;
+            border-radius: 23px;
+            background: var(--grad-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            box-shadow: var(--shadow-glow);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 21px;
+            font-weight: 900;
+            line-height: 1.1;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-tagline {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .health-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: #ECFDF5;
+            border: 1.5px solid #6EE7B7;
+            color: #065F46;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10B981;
+            animation: pulseAnim 1.5s infinite;
+        }
+
+        @keyframes pulseAnim {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .lang-group {
+            display: inline-flex;
+            align-items: center;
+            background: #FDF2F8;
+            border: 1.5px solid #FBCFE8;
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: transparent;
+            color: #6B21A8;
+        }
+
+        .lang-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(219, 39, 119, 0.35);
+        }
+
+        .btn-google {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 16px;
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .google-pill-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: var(--violet);
+            font-weight: 900;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0 12px 0;
+            overflow-x: auto;
+            border-top: 1px solid #FDF2F8;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            background: #FFFFFF;
+            color: #374151;
+            border: 1.5px solid #F3E8FF;
+            white-space: nowrap;
+        }
+
+        .nav-pill:hover {
+            border-color: var(--pink);
+            color: var(--violet);
+            background: #FDF4FF;
+        }
+
+        .nav-pill.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ==================== 3. CARDS, HERO & METRICS ==================== */
+        .main-content { padding: 20px 0 64px 0; }
+
+        .card {
+            background: #FFFFFF;
+            border: 1.5px solid #F5D0FE;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 20px;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F8 52%, #ECFDF5 100%);
+            border: 2px solid #F9A8D4;
+            border-radius: 28px;
+            padding: 26px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #6EE7B7;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .badge-pink {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: #FCE7F3;
+            color: #BE185D;
+            border: 1px solid #F9A8D4;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .badge-violet {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: #EDE9FE;
+            color: #5B21B6;
+            border: 1px solid #C4B5FD;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .hero-title {
+            font-size: clamp(22px, 4vw, 35px);
+            font-weight: 900;
+            color: #1E1B4B;
+            margin: 12px 0 8px 0;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 14px;
+            color: #475569;
+            max-width: 760px;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 16px;
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-green {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 16px;
+            background: var(--grad-green);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: var(--shadow-green);
+        }
+
+        .btn-violet {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 16px;
+            background: var(--grad-violet);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.42);
+        }
+
+        .btn-outline-pink {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 14px;
+            background: #FDF2F8;
+            color: #BE185D;
+            border: 1.5px solid #F9A8D4;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: #FFFFFF;
+            border-radius: 22px;
+            padding: 16px 12px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .metric-card.violet-box { border: 2px solid #DDD6FE; }
+        .metric-card.green-box { border: 2px solid #A7F3D0; }
+        .metric-card.pink-box { border: 2px solid #FBCFE8; }
+
+        .metric-val {
+            font-size: clamp(20px, 3.5vw, 30px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        /* ==================== 4. SUBSCRIPTION PLANS & EXAMS GRID ==================== */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .plan-card {
+            background: #FFFFFF;
+            border: 2px solid #F3E8FF;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .plan-card.popular {
+            border: 2.5px solid #EC4899;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
+            box-shadow: 0 14px 32px -6px rgba(236, 72, 153, 0.25);
+        }
+
+        .exams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .exam-cat-btn {
+            background: #FFFFFF;
+            border: 2px solid #F3E8FF;
+            border-radius: 18px;
+            padding: 14px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.06);
+        }
+
+        .exam-cat-btn:hover {
+            border-color: var(--pink);
+            transform: translateY(-2px);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
+        }
+
+        .exam-cat-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .exam-cat-btn.active .exam-sub,
+        .exam-cat-btn.active .exam-meta {
+            color: rgba(255, 255, 255, 0.94) !important;
+        }
+
+        .format-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 14px 0 20px 0;
+        }
+
+        .format-tab {
+            padding: 14px 16px;
+            border-radius: 18px;
+            text-align: left;
+            background: #FFFFFF;
+            border: 2px solid #E9D5FF;
+            color: var(--ink);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .format-tab.active-full { background: var(--grad-primary); color: #FFFFFF; border-color: transparent; box-shadow: var(--shadow-glow); }
+        .format-tab.active-pyq { background: var(--grad-pink); color: #FFFFFF; border-color: transparent; box-shadow: 0 8px 18px -4px rgba(236, 72, 153, 0.45); }
+        .format-tab.active-new { background: var(--grad-green); color: #FFFFFF; border-color: transparent; box-shadow: var(--shadow-green); }
+        .format-tab.active-mini { background: var(--grad-violet); color: #FFFFFF; border-color: transparent; box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.45); }
+
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 16px;
+        }
+
+        .test-card {
+            background: #FFFFFF;
+            border: 1.5px solid #F5D0FE;
+            border-radius: 22px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .test-card-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1.5px dashed #FCE7F3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Fast Pagination Controls */
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+            padding: 14px 18px;
+            background: #FDF2F8;
+            border: 1.5px solid #FBCFE8;
+            border-radius: 18px;
+        }
+
+        .page-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 11px;
+            font-size: 12.5px;
+            font-weight: 800;
+            background: #FFFFFF;
+            color: #5B21B6;
+            border: 1.5px solid #E9D5FF;
+        }
+
+        .page-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.35);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* ==================== 5. CLEAN FULL-SCREEN CBT EXAM ENGINE ==================== */
+        .cbt-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: linear-gradient(135deg, #FBF7FF 0%, #FFF5FA 50%, #F2FCF7 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cbt-topbar {
+            background: #FFFFFF;
+            border-bottom: 2px solid #FBCFE8;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+        }
+
+        .cbt-timer {
+            padding: 7px 14px;
+            border-radius: 12px;
+            background: #ECFDF5;
+            border: 2px solid #6EE7B7;
+            color: #065F46;
+            font-weight: 900;
+            font-size: 16px;
+            font-variant-numeric: tabular-nums;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cbt-timer.danger {
+            background: #FFE4E6;
+            border-color: #FDA4AF;
+            color: #BE123C;
+            animation: pulseAnim 1s infinite;
+        }
+
+        .btn-palette-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: #F3E8FF;
+            border: 1.5px solid #C4B5FD;
+            color: #5B21B6;
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .btn-palette-toggle:hover {
+            background: #EDE9FE;
+            border-color: #7C3AED;
+        }
+
+        .cbt-sections-bar {
+            background: #FDF2F8;
+            border-bottom: 1.5px solid #FBCFE8;
+            padding: 8px 16px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .cbt-sec-btn {
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            background: #FFFFFF;
+            color: #4B5563;
+            border: 1.5px solid #E9D5FF;
+            white-space: nowrap;
+        }
+
+        .cbt-sec-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+        }
+
+        .cbt-clean-workspace {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 16px 96px 16px;
+        }
+
+        .cbt-q-container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 15px 18px;
+            border-radius: 18px;
+            background: #FFFFFF;
+            border: 2px solid #E9D5FF;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            box-shadow: 0 3px 10px rgba(124, 58, 237, 0.04);
+        }
+
+        .option-btn:hover {
+            border-color: var(--pink);
+            background: #FDF2F8;
+        }
+
+        .option-btn.selected {
+            border-color: var(--violet);
+            background: linear-gradient(135deg, #F3E8FF 0%, #FCE7F3 100%);
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.16);
+        }
+
+        .opt-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #F3E8FF;
+            color: var(--violet);
+            font-weight: 900;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected .opt-letter {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+        }
+
+        .cbt-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border-top: 2px solid #FBCFE8;
+            padding: 12px 16px;
+            z-index: 62;
+            box-shadow: 0 -6px 20px rgba(124, 58, 237, 0.08);
+        }
+
+        .cbt-bottom-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Collapsible TCS iON Question Palette Slide-Over Drawer */
+        .palette-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            background: rgba(30, 27, 75, 0.55);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .palette-drawer-panel {
+            width: 100%;
+            max-width: 380px;
+            background: #FFFFFF;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 35px rgba(30, 27, 75, 0.25);
+            border-left: 2px solid #F9A8D4;
+            animation: slideInRight 0.2s ease;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .pal-btn {
+            height: 40px;
+            border-radius: 11px;
+            font-size: 12.5px;
+            font-weight: 800;
+            border: 1.5px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #334155;
+            position: relative;
+        }
+
+        .pal-btn.answered { background: #10B981; color: #FFFFFF; border-color: #059669; }
+        .pal-btn.not-answered { background: #F43F5E; color: #FFFFFF; border-color: #E11D48; }
+        .pal-btn.marked { background: #7C3AED; color: #FFFFFF; border-color: #6D28D9; }
+        .pal-btn.ans-marked { background: #7C3AED; color: #FFFFFF; border-color: #6D28D9; }
+        .pal-btn.ans-marked::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10B981;
+            border: 1px solid #FFFFFF;
+        }
+        .pal-btn.current { outline: 3px solid #EC4899; outline-offset: 2px; }
+
+        /* ==================== 6. ADMIN TABS, FORMS & MODALS ==================== */
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            padding-bottom: 4px;
+        }
+
+        .admin-tab-btn {
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            background: #FFFFFF;
+            color: #475569;
+            border: 1.5px solid #F3E8FF;
+            white-space: nowrap;
+        }
+
+        .admin-tab-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 1.5px solid #F5D0FE;
+            background: #FFFFFF;
+            font-size: 13px;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+        }
+
+        .radio-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin: 8px 0 14px 0;
+        }
+
+        .radio-card {
+            border: 2px solid #F3E8FF;
+            border-radius: 16px;
+            padding: 12px;
+            background: #FFFFFF;
+            cursor: pointer;
+            display: block;
+        }
+
+        .radio-card.checked-pink { border-color: #EC4899; background: #FDF2F8; }
+        .radio-card.checked-green { border-color: #10B981; background: #ECFDF5; }
+        .radio-card.checked-violet { border-color: #7C3AED; background: #F3E8FF; }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 75;
+            background: rgba(30, 27, 75, 0.68);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            background: #FFFFFF;
+            border: 2px solid #F9A8D4;
+            border-radius: 26px;
+            max-width: 780px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 24px 48px rgba(124, 58, 237, 0.28);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 95;
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 12px 28px rgba(219, 39, 119, 0.48);
+            text-align: center;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid #FCE7F3;
+            font-size: 13px;
+        }
+        th {
+            background: #FDF2F8;
+            color: #831843;
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap" onclick="navigateTo('home')">
+                    <div class="brand-badge">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-title">Exam Master</div>
+                        <div class="brand-tagline">Your Success, Our Mission. • आपकी सफलता, हमारा मिशन</div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="health-pill" id="cloud-status-pill" title="Real-Time Cloud Sync & 100% Unique Question Engine">
+                        <span class="pulse-dot"></span>
+                        <span id="cloud-status-text">2,200+ Live Tests • Cloud Ready</span>
+                    </div>
+
+                    <div class="lang-group">
+                        <button type="button" class="lang-btn active" id="btn-lang-both" onclick="setLanguage('both')">Both (EN+हिं)</button>
+                        <button type="button" class="lang-btn" id="btn-lang-hi" onclick="setLanguage('hi')">हिंदी</button>
+                        <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+                    </div>
+
+                    <button type="button" class="btn-google" id="btn-google-login" onclick="openModal('modal-google')">
+                        <span class="google-pill-icon">G</span>
+                        <span id="lbl-google">Continue with Google</span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="nav-bar">
+                <button type="button" class="nav-pill active" id="nav-home" onclick="navigateTo('home')">🏠 Home</button>
+                <button type="button" class="nav-pill" id="nav-tests" onclick="navigateTo('tests')">📚 Mock Tests (2,200+)</button>
+                <button type="button" class="nav-pill" id="nav-rank" onclick="navigateTo('rank')">🏆 All India Rank</button>
+                <button type="button" class="nav-pill" id="nav-dashboard" onclick="navigateTo('dashboard')">📊 Student Dashboard</button>
+                <button type="button" class="nav-pill" id="nav-admin" onclick="navigateTo('admin')">✨ Admin &amp; AI Studio</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container main-content">
+
+        <!-- ========== VIEW 1: HOME ========== -->
+        <section id="view-home">
+            <div class="hero-card">
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <span class="badge-green">● 200 MOCK TESTS PER EXAM (2,200+ TOTAL)</span>
+                    <span class="badge-pink">100% UNIQUE BILINGUAL QUESTIONS</span>
+                    <span class="badge-violet">DISTRACTION-FREE CBT ENGINE</span>
+                </div>
+
+                <h1 class="hero-title">
+                    All India Central &amp; State Govt <span>2,200+ Live Mock Tests</span>
+                </h1>
+                <p class="hero-sub">
+                    Every exam includes <strong>200 Real Mock Tests</strong> (50 Full Mocks + 50 PYQ Papers + 50 New Pattern 2026 + 50 Mini Mocks) with 100% unique, non-repeating Hindi &amp; English questions across SSC CGL, CHSL, GD, RRB NTPC, Group D, UP Police, Banking, TET, State PSC, Delhi Police &amp; Defence.
+                </p>
+
+                <div class="btn-row">
+                    <button type="button" class="btn-primary" id="btn-hero-sub" onclick="openModal('modal-sub')">
+                        👑 Subscribe @ ₹11/month
+                    </button>
+                    <button type="button" class="btn-green" onclick="navigateTo('tests')">
+                        ▶ Explore 2,200+ Live Tests
+                    </button>
+                    <button type="button" class="btn-violet" onclick="resumeSavedExamIfAny()" id="btn-resume-banner" style="display:none;">
+                        ⚡ Resume Interrupted Exam
+                    </button>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card violet-box">
+                    <div class="metric-val" style="color:#7C3AED;" id="metric-popular-price">₹11</div>
+                    <div class="metric-label">Popular Monthly Plan</div>
+                </div>
+                <div class="metric-card green-box">
+                    <div class="metric-val" style="color:#059669;" id="metric-tests-count">2,200</div>
+                    <div class="metric-label">200 Tests Per Exam</div>
+                </div>
+                <div class="metric-card pink-box">
+                    <div class="metric-val" style="color:#EC4899;">100%</div>
+                    <div class="metric-label">Unique Non-Repeating Qs</div>
+                </div>
+            </div>
+
+            <!-- 11 Dedicated Sarkari Exam Buttons (Each with 200 Tests) -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <span class="badge-violet">11 CENTRAL &amp; STATE EXAMS • 200 TESTS EACH</span>
+                        <h2 style="font-size:18px; font-weight:900; margin-top:6px;">Select Your Exam (सभी सरकारी परीक्षाएं — 200-200 टेस्ट)</h2>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="btn-outline-pink" onclick="openFormatSection('pyq')">📄 PYQ Papers</button>
+                        <button type="button" class="btn-outline-pink" style="background:#ECFDF5; color:#065F46; border-color:#6EE7B7;" onclick="openFormatSection('new_pattern')">🚀 New Pattern 2026</button>
+                        <button type="button" class="btn-outline-pink" style="background:#F3E8FF; color:#5B21B6; border-color:#C4B5FD;" onclick="openFormatSection('mini')">⚡ Mini Mock (15m)</button>
+                    </div>
+                </div>
+                <div class="exams-grid" id="home-exams-grid"></div>
+            </div>
+
+            <!-- Dynamic Subscription Plans Section -->
+            <div class="card" style="border:2px solid #F9A8D4; background:linear-gradient(135deg, #FFFFFF 0%, #FDF2F8 60%, #ECFDF5 100%);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <span class="badge-pink">FLEXIBLE MEMBERSHIP PASSES</span>
+                        <h2 style="font-size:19px; font-weight:900; margin-top:6px;">Choose Your Exam Master Pass (प्रो मेंबरशिप प्लान)</h2>
+                    </div>
+                    <span class="badge-green">Instant Activation • All 2,200+ Tests Included</span>
+                </div>
+                <div class="plans-grid" id="home-plans-grid"></div>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 2: MOCK TESTS CATALOG (200 PER EXAM + FAST PAGINATION) ========== -->
+        <section id="view-tests" class="hidden">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <h2 style="font-size:20px; font-weight:900;">All 11 Sarkari Exams — 200 Real Mock Tests Per Exam</h2>
+                        <p style="font-size:13px; color:#475569;">Every exam has 50 Full Mocks, 50 PYQ Papers, 50 New Pattern 2026 Mocks &amp; 50 15-Min Mini Mocks with 100% unique questions.</p>
+                    </div>
+                    <input type="text" id="search-input" class="input-field" style="max-width:270px;" placeholder="Search Mock #01, Shift-15, PYQ..." oninput="resetPageAndRenderCatalog()">
+                </div>
+
+                <div style="font-size:11px; font-weight:900; color:#7C3AED; text-transform:uppercase; margin-top:16px;">
+                    Step 1: Choose Exam Category (परीक्षा चुनें)
+                </div>
+                <div class="exams-grid" id="catalog-exams-grid"></div>
+
+                <div id="selected-exam-banner" style="margin-top:16px; padding:14px 16px; border-radius:16px; background:linear-gradient(135deg, #F3E8FF 0%, #FCE7F3 50%, #ECFDF5 100%); border:1.5px solid #F9A8D4; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"></div>
+
+                <div style="font-size:11px; font-weight:900; color:#DB2777; text-transform:uppercase; margin-top:16px;">
+                    Step 2: Choose Test Section (टेस्ट सेक्शन चुनें)
+                </div>
+                <div class="format-tabs">
+                    <button type="button" class="format-tab active-full" id="tab-fmt-full" onclick="setFormatTab('full')">
+                        <div style="display:flex; justify-content:space-between; font-weight:900; font-size:13px;">
+                            <span>📘 Full Mock Tests</span>
+                            <span id="cnt-fmt-full">0</span>
+                        </div>
+                        <div style="font-size:11px; opacity:0.88; margin-top:3px;">फुल मॉक टेस्ट (60/90/120/150m)</div>
+                    </button>
+
+                    <button type="button" class="format-tab" id="tab-fmt-pyq" onclick="setFormatTab('pyq')">
+                        <div style="display:flex; justify-content:space-between; font-weight:900; font-size:13px; color:#DB2777;">
+                            <span>📄 Previous Year (PYQ)</span>
+                            <span id="cnt-fmt-pyq">0</span>
+                        </div>
+                        <div style="font-size:11px; color:#64748B; margin-top:3px;">पिछले वर्षों के प्रश्न पत्र</div>
+                    </button>
+
+                    <button type="button" class="format-tab" id="tab-fmt-new_pattern" onclick="setFormatTab('new_pattern')">
+                        <div style="display:flex; justify-content:space-between; font-weight:900; font-size:13px; color:#059669;">
+                            <span>🚀 New Pattern 2026</span>
+                            <span id="cnt-fmt-new_pattern">0</span>
+                        </div>
+                        <div style="font-size:11px; color:#64748B; margin-top:3px;">नया पैटर्न 2026 आधारित</div>
+                    </button>
+
+                    <button type="button" class="format-tab" id="tab-fmt-mini" onclick="setFormatTab('mini')">
+                        <div style="display:flex; justify-content:space-between; font-weight:900; font-size:13px; color:#7C3AED;">
+                            <span>⚡ Mini Mock (15 Min)</span>
+                            <span id="cnt-fmt-mini">0</span>
+                        </div>
+                        <div style="font-size:11px; color:#64748B; margin-top:3px;">मिनी मॉक • क्विक 25 Qs</div>
+                    </button>
+                </div>
+
+                <div class="tests-grid" id="tests-grid"></div>
+                <div class="pagination-bar" id="catalog-pagination"></div>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 3: ALL INDIA RANK LEADERBOARD ========== -->
+        <section id="view-rank" class="hidden">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h2 style="font-size:20px; font-weight:900;">🏆 All India Rank (AIR) Leaderboard</h2>
+                        <p style="font-size:13px; color:#475569;">Live ranking among 50,000+ aspirants across India.</p>
+                    </div>
+                    <span class="badge-green">Updated Live</span>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>AIR Rank</th>
+                                <th>Student Name</th>
+                                <th>Target Exam</th>
+                                <th>Score</th>
+                                <th>Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 4: STUDENT DASHBOARD ========== -->
+        <section id="view-dashboard" class="hidden">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <h2 style="font-size:20px; font-weight:900;">📊 Student Performance Dashboard</h2>
+                        <p style="font-size:13px; color:#475569;" id="dash-plan-status">Plan: Free Starter • Upgrade @ ₹11/month for all 2,200+ Pro Mocks</p>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="openModal('modal-sub')">👑 View Membership Plans</button>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card violet-box">
+                        <div class="metric-val" style="color:#7C3AED;" id="stat-attempted">0</div>
+                        <div class="metric-label">Tests Attempted</div>
+                    </div>
+                    <div class="metric-card green-box">
+                        <div class="metric-val" style="color:#059669;" id="stat-avg-score">0%</div>
+                        <div class="metric-label">Average Accuracy</div>
+                    </div>
+                    <div class="metric-card pink-box">
+                        <div class="metric-val" style="color:#EC4899;" id="stat-best-air">#1,420</div>
+                        <div class="metric-label">Best All India Rank</div>
+                    </div>
+                </div>
+                <div id="dash-history-box" style="margin-top:16px;"></div>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 5: ADMIN & AI STUDIO ========== -->
+        <section id="view-admin" class="hidden">
+            <div class="card" style="border:2px solid #F9A8D4; background:linear-gradient(135deg, #FFFFFF 0%, #FDF2F8 60%, #F3E8FF 100%);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <span class="badge-green">✨ ADMIN CONTROL CENTER • 2,200+ TESTS ACTIVE</span>
+                        <h2 style="font-size:21px; font-weight:900; margin-top:6px;">Exam Master Admin Studio</h2>
+                        <p style="font-size:13px; color:#475569;">Create new AI tests with 100% unique bilingual questions, convert recent exam Answer Keys, and customize subscription plans.</p>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button type="button" class="admin-tab-btn active" id="admtab-ai" onclick="switchAdminTab('ai')">✨ 1. Easy AI Test Builder</button>
+                    <button type="button" class="admin-tab-btn" id="admtab-anskey" onclick="switchAdminTab('anskey')">🔑 2. Recent Exam Answer Key → Mock</button>
+                    <button type="button" class="admin-tab-btn" id="admtab-subs" onclick="switchAdminTab('subs')">👑 3. Subscription &amp; Pricing</button>
+                    <button type="button" class="admin-tab-btn" id="admtab-manage" onclick="switchAdminTab('manage')">📋 4. Manage Tests (<span id="admin-count">2200</span>)</button>
+                    <button type="button" class="admin-tab-btn" id="admtab-deploy" onclick="switchAdminTab('deploy')">🚀 5. Cloud &amp; Payment Keys</button>
+                </div>
+
+                <!-- TAB 1: EASY 1-CLICK AI TEST BUILDER -->
+                <div id="admview-ai">
+                    <div style="font-size:12px; font-weight:900; color:#5B21B6; margin-bottom:6px;">Step 1: Choose Test Type (परीक्षा का प्रकार चुनें)</div>
+                    <div class="radio-cards" id="ai-type-cards">
+                        <label class="radio-card checked-pink" onclick="selectAIPaperType('pyq')">
+                            <div style="font-weight:900; font-size:13px; color:#DB2777;">📄 Previous Year (PYQ)</div>
+                            <div style="font-size:11px; color:#64748B;">पिछले वर्षों के प्रश्न पत्र</div>
+                        </label>
+                        <label class="radio-card" onclick="selectAIPaperType('new_pattern')">
+                            <div style="font-weight:900; font-size:13px; color:#059669;">🚀 New Pattern 2026</div>
+                            <div style="font-size:11px; color:#64748B;">नया पैटर्न 2026 प्रश्न</div>
+                        </label>
+                        <label class="radio-card" onclick="selectAIPaperType('full')">
+                            <div style="font-weight:900; font-size:13px; color:#7C3AED;">📘 Full Standard Mock</div>
+                            <div style="font-size:11px; color:#64748B;">फुल मॉक (60/90/120m)</div>
+                        </label>
+                        <label class="radio-card" onclick="selectAIPaperType('mini')">
+                            <div style="font-weight:900; font-size:13px; color:#1E1B4B;">⚡ Mini Mock (15 Min)</div>
+                            <div style="font-size:11px; color:#64748B;">मिनी मॉक • 25 प्रश्न</div>
+                        </label>
+                    </div>
+
+                    <div class="form-grid">
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:800; margin-bottom:5px;">Step 2: Select Exam *</label>
+                            <select id="ai-exam-cat" class="input-field" onchange="syncAIDefaults()">
+                                <option value="SSC CGL">SSC CGL (60 Min • 100 Qs)</option>
+                                <option value="SSC CHSL">SSC CHSL (60 Min • 100 Qs)</option>
+                                <option value="SSC GD">SSC GD Constable (60 Min • 80 Qs)</option>
+                                <option value="RRB NTPC">Railway RRB NTPC (90 Min • 100 Qs)</option>
+                                <option value="Railway Group D">Railway Group D (90 Min • 100 Qs)</option>
+                                <option value="UP Police">UP Police Constable/SI (120 Min • 150 Qs)</option>
+                                <option value="Banking">Banking IBPS / SBI (60 Min • 100 Qs)</option>
+                                <option value="TET">Teaching CTET / UPTET (150 Min • 150 Qs)</option>
+                                <option value="State PSC">State PSC / UPSSSC PET (120 Min • 100 Qs)</option>
+                                <option value="Delhi Police">Delhi Police Constable (90 Min • 100 Qs)</option>
+                                <option value="Defence">Defence NDA / CDS / Agniveer (120 Min • 100 Qs)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:800; margin-bottom:5px;">Step 3: Test Title (Editable)</label>
+                            <input type="text" id="ai-test-title" class="input-field" value="SSC CGL Special AI Shift Paper (PYQ)">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:800; margin-bottom:5px;">Official Timing &amp; Marking</label>
+                            <select id="ai-dur-spec" class="input-field">
+                                <option value="60|100|2|0.5" selected>60 Mins • 100 Qs (+2 / -0.50)</option>
+                                <option value="60|80|2|0.25">60 Mins • 80 Qs (+2 / -0.25 SSC GD)</option>
+                                <option value="90|100|1|0.33">90 Mins • 100 Qs (+1 / -0.33 Railway)</option>
+                                <option value="120|150|2|0.5">120 Mins • 150 Qs (+2 / -0.50 UP Police)</option>
+                                <option value="150|150|1|0">150 Mins • 150 Qs (CTET No Neg)</option>
+                                <option value="15|25|2|0.5">15 Mins • 25 Qs (Mini Mock)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-primary" onclick="generateAITest()">
+                            ✨ 1-Click Generate &amp; Publish Unique Live Test
+                        </button>
+                        <button type="button" class="btn-green" onclick="generateBulk4Pack()">
+                            🚀 Bulk Add 4 Tests (PYQ + New Pattern + Full + Mini)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ANSWER KEY -> MOCK CONVERTER -->
+                <div id="admview-anskey" class="hidden">
+                    <div style="background:#FFFFFF; border:2px solid #6EE7B7; border-radius:20px; padding:18px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <div>
+                                <span class="badge-green">🔑 OFFICIAL ANSWER KEY PARSER</span>
+                                <h3 style="font-size:17px; font-weight:900; margin-top:4px;">Convert Recent Exam Answer Key into Live Bilingual Mock Test</h3>
+                                <p style="font-size:12.5px; color:#475569;">हाल ही में हुई किसी भी परीक्षा की Answer Key के प्रश्न यहाँ पेस्ट करें—सिस्टम अपने आप उन्हें Bilingual CBT मॉक टेस्ट में बदलकर लाइव कर देगा।</p>
+                            </div>
+                            <button type="button" class="btn-outline-pink" onclick="loadSampleAnswerKey()">📋 Load Sample Answer Key</button>
+                        </div>
+
+                        <div class="form-grid">
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:800; margin-bottom:5px;">Exam Category *</label>
+                                <select id="ak-exam-cat" class="input-field">
+                                    <option value="SSC CGL">SSC CGL</option>
+                                    <option value="SSC CHSL">SSC CHSL</option>
+                                    <option value="SSC GD">SSC GD</option>
+                                    <option value="RRB NTPC">RRB NTPC</option>
+                                    <option value="Railway Group D">Railway Group D</option>
+                                    <option value="UP Police">UP Police</option>
+                                    <option value="Banking">Banking IBPS/SBI</option>
+                                    <option value="TET">CTET / UPTET</option>
+                                    <option value="State PSC">State PSC / PET</option>
+                                    <option value="Delhi Police">Delhi Police</option>
+                                    <option value="Defence">Defence</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:800; margin-bottom:5px;">Shift / Exam Date Title *</label>
+                                <input type="text" id="ak-test-title" class="input-field" value="SSC CGL 2026 Tier-1 Official Answer Key (Shift-1)">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:800; margin-bottom:5px;">Timing &amp; Negative Marking</label>
+                                <select id="ak-dur-spec" class="input-field">
+                                    <option value="60|2|0.5" selected>60 Mins (+2.00 / -0.50)</option>
+                                    <option value="90|1|0.33">90 Mins (+1.00 / -0.33 Railway)</option>
+                                    <option value="120|2|0.5">120 Mins (+2.00 / -0.50 UP Police)</option>
+                                    <option value="15|2|0.5">15 Mins Mini Shift (+2.00 / -0.50)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label style="display:block; font-size:12px; font-weight:800; margin-bottom:5px;">Paste Official Answer Key Questions (Format: Q. Question | A) Opt1 | B) Opt2 | C) Opt3 | D) Opt4 | Ans: B)</label>
+                        <textarea id="ak-raw-text" class="input-field" rows="6" placeholder="Paste questions from official response sheet / answer key here..."></textarea>
+
+                        <div class="btn-row" style="margin-top:12px;">
+                            <button type="button" class="btn-green" onclick="convertAnswerKeyToMock()">
+                                🔑 Convert Answer Key &amp; Publish Live Bilingual Mock
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SUBSCRIPTION & PRICING -->
+                <div id="admview-subs" class="hidden">
+                    <div style="background:#FFFFFF; border:2px solid #F9A8D4; border-radius:20px; padding:18px; margin-bottom:16px;">
+                        <h3 style="font-size:17px; font-weight:900; margin-bottom:4px;">👑 Customize Subscription &amp; Membership Plans</h3>
+                        <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">₹11 वाला Popular Plan और अन्य प्रीमियम मेंबरशिप प्लान्स की कीमत, वैलिडिटी और नाम बदलें या नया प्लान जोड़ें।</p>
+
+                        <div class="form-grid">
+                            <div>
+                                <label style="display:block; font-size:11px; font-weight:800; margin-bottom:4px;">Plan Name</label>
+                                <input type="text" id="new-plan-name" class="input-field" placeholder="e.g. 6-Month Mahapack">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:11px; font-weight:800; margin-bottom:4px;">Price (₹)</label>
+                                <input type="number" id="new-plan-price" class="input-field" placeholder="e.g. 79">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:11px; font-weight:800; margin-bottom:4px;">Validity / Period</label>
+                                <input type="text" id="new-plan-period" class="input-field" placeholder="e.g. / 6 months">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:11px; font-weight:800; margin-bottom:4px;">Highlight Badge</label>
+                                <input type="text" id="new-plan-badge" class="input-field" placeholder="e.g. BEST VALUE">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="addCustomPlan()">+ Add New Subscription Plan</button>
+                    </div>
+                    <div id="admin-plans-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+                </div>
+
+                <!-- TAB 4: MANAGE ALL 2,200+ TESTS -->
+                <div id="admview-manage" class="hidden">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                        <input type="text" id="admin-search-input" class="input-field" style="max-width:320px;" placeholder="Filter tests by exam or title..." oninput="renderAdminList()">
+                        <span class="badge-violet" id="admin-showing-info">Showing top 30 of 2,200 tests</span>
+                    </div>
+                    <div id="admin-tests-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+                </div>
+
+                <!-- TAB 5: CLOUD, GOOGLE AUTH & RAZORPAY DEPLOYMENT CONFIG -->
+                <div id="admview-deploy" class="hidden">
+                    <div style="background:#FFFFFF; border:2px solid #C4B5FD; border-radius:20px; padding:18px;">
+                        <span class="badge-violet">🚀 GITHUB &amp; PRODUCTION CONFIGURATION</span>
+                        <h3 style="font-size:17px; font-weight:900; margin:6px 0;">Live Firebase Cloud Sync, Google Login &amp; Razorpay UPI Setup</h3>
+                        <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">
+                            यह <code>index.html</code> फ़ाइल सीधे GitHub Pages / Vercel / Cloudflare Pages पर अपलोड करने के लिए तैयार है। नीचे अपनी API Keys सेव करें या सीधे <code>index.html</code> के <code>PRODUCTION_CONFIG</code> सेक्शन में पेस्ट करें—जब तक Keys नहीं डाली जातीं, वेबसाइट ऑटोमैटिक ऑफ़लाइन/डेमो मोड में बिना किसी एरर के चलती रहेगी।
+                        </p>
+
+                        <div class="form-grid">
+                            <div>
+                                <label style="display:block; font-size:11.5px; font-weight:800; margin-bottom:4px;">Razorpay Live Key ID (UPI / Cards)</label>
+                                <input type="text" id="cfg-rzp-key" class="input-field" placeholder="rzp_live_XXXXXXXXXXXXXX">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:11.5px; font-weight:800; margin-bottom:4px;">Firebase API Key</label>
+                                <input type="text" id="cfg-fb-apikey" class="input-field" placeholder="AIzaSyXXXXXXXXXXXXXXXXXXX">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:11.5px; font-weight:800; margin-bottom:4px;">Firebase Auth Domain</label>
+                                <input type="text" id="cfg-fb-domain" class="input-field" placeholder="exammaster-app.firebaseapp.com">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:11.5px; font-weight:800; margin-bottom:4px;">Firebase Project ID</label>
+                                <input type="text" id="cfg-fb-project" class="input-field" placeholder="exammaster-app">
+                            </div>
+                        </div>
+
+                        <div class="btn-row" style="margin-top:10px;">
+                            <button type="button" class="btn-primary" onclick="saveRuntimeProductionKeys()">💾 Save &amp; Connect Live Services</button>
+                            <button type="button" class="btn-outline-pink" onclick="clearRuntimeProductionKeys()">Reset to Default</button>
+                        </div>
+
+                        <div style="margin-top:16px; padding:14px; border-radius:14px; background:#ECFDF5; border:1.5px solid #6EE7B7; font-size:12px; color:#065F46;">
+                            <strong>GitHub Deployment Steps:</strong><br>
+                            1. Download / Copy this complete <code>index.html</code> file.<br>
+                            2. Create a new repository on GitHub and upload <code>index.html</code>.<br>
+                            3. Go to <strong>Settings → Pages</strong> → Select <code>main</code> branch → Click <strong>Save</strong>. Your live HTTPS URL will be ready in 30 seconds!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== DISTRACTION-FREE FULL-SCREEN CBT EXAM OVERLAY ==================== -->
+    <div id="cbt-overlay" class="cbt-overlay hidden">
+        <div class="cbt-topbar">
+            <div style="min-width:180px;">
+                <div style="font-size:14px; font-weight:900; color:#1E1B4B;" id="cbt-title">SSC CGL Full Mock</div>
+                <div style="font-size:11px; font-weight:700; color:#059669;" id="cbt-marking-info">Marking: +2.00 / -0.50 • 100% Unique Qs</div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div class="lang-group">
+                    <button type="button" class="lang-btn active" id="cbt-lang-both" onclick="setLanguage('both')">Both</button>
+                    <button type="button" class="lang-btn" id="cbt-lang-hi" onclick="setLanguage('hi')">हिं</button>
+                    <button type="button" class="lang-btn" id="cbt-lang-en" onclick="setLanguage('en')">EN</button>
+                </div>
+
+                <div class="cbt-timer" id="cbt-timer">⏱ 60:00</div>
+
+                <!-- Collapsible TCS iON Question Palette Toggle (Hidden until clicked) -->
+                <button type="button" class="btn-palette-toggle" onclick="openPaletteDrawer()">
+                    <span>▦ Question Palette</span>
+                    <span style="background:#7C3AED; color:#FFFFFF; padding:2px 8px; border-radius:999px; font-size:11px;" id="cbt-pal-badge">0/100</span>
+                </button>
+
+                <button type="button" class="btn-outline-pink" style="padding:8px 11px; font-size:12px;" onclick="toggleBrowserFullscreen()">⛶ Full Screen</button>
+
+                <button type="button" class="btn-green" style="padding:8px 14px; font-size:12px;" onclick="submitCBTExam()">Submit Test</button>
+            </div>
+        </div>
+
+        <div class="cbt-sections-bar" id="cbt-sections-bar"></div>
+
+        <div class="cbt-clean-workspace" id="cbt-active-view">
+            <div class="cbt-q-container">
+                <div class="card" style="padding:22px; border:2px solid #F3E8FF;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                        <span class="badge-violet" id="cbt-q-num">Question 1 of 100</span>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <span class="badge-pink" id="cbt-q-sec">Reasoning</span>
+                            <span class="badge-green" id="cbt-q-status-pill">Not Answered</span>
+                        </div>
+                    </div>
+
+                    <div id="cbt-q-text" style="font-size:16px; font-weight:800; color:#1E1B4B; margin-bottom:18px; line-height:1.55;"></div>
+                    <div id="cbt-options-box"></div>
+                </div>
+            </div>
+
+            <div class="cbt-bottom-bar">
+                <div class="cbt-bottom-inner">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn-outline-pink" onclick="prevQuestion()">← Previous</button>
+                        <button type="button" class="btn-outline-pink" style="background:#F3E8FF; color:#5B21B6; border-color:#C4B5FD;" onclick="markForReviewAndNext()">★ Mark &amp; Next</button>
+                        <button type="button" class="btn-outline-pink" style="background:#F8FAFC; color:#475569; border-color:#CBD5E1;" onclick="clearCurrentResponse()">Clear</button>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="saveAndNext()">Save &amp; Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible TCS iON Question Palette Slide-Over Drawer -->
+        <div id="cbt-palette-drawer" class="palette-drawer-backdrop hidden" onclick="if(event.target===this) closePaletteDrawer()">
+            <div class="palette-drawer-panel">
+                <div style="padding:16px; border-bottom:2px solid #FCE7F3; display:flex; justify-content:space-between; align-items:center; background:#FDF2F8;">
+                    <div>
+                        <div style="font-size:15px; font-weight:900; color:#1E1B4B;">TCS iON Question Palette</div>
+                        <div style="font-size:11px; font-weight:700; color:#64748B;">Tap any question number to jump directly</div>
+                    </div>
+                    <button type="button" onclick="closePaletteDrawer()" style="width:34px; height:34px; border-radius:50%; background:#FFFFFF; border:1.5px solid #F9A8D4; color:#BE185D; font-weight:900;">✕</button>
+                </div>
+
+                <div style="padding:14px 16px; border-bottom:1px solid #F3E8FF; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11.5px; font-weight:800;">
+                    <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px;height:14px;background:#10B981;border-radius:4px;display:inline-block;"></span> Answered (<span id="leg-ans">0</span>)</div>
+                    <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px;height:14px;background:#F43F5E;border-radius:4px;display:inline-block;"></span> Not Answered (<span id="leg-notans">0</span>)</div>
+                    <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px;height:14px;background:#7C3AED;border-radius:4px;display:inline-block;"></span> Marked (<span id="leg-mark">0</span>)</div>
+                    <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px;height:14px;background:#E2E8F0;border-radius:4px;display:inline-block;"></span> Not Visited (<span id="leg-unvis">0</span>)</div>
+                </div>
+
+                <div style="flex:1; overflow-y:auto; padding:12px 16px 24px 16px;">
+                    <div class="palette-grid" id="cbt-palette-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scorecard & Complete Bilingual Solutions View -->
+        <div id="cbt-result-view" class="hidden" style="flex:1; overflow-y:auto; padding:20px;">
+            <div class="container">
+                <div class="hero-card" style="text-align:center;">
+                    <span class="badge-green">CBT SCORECARD &amp; ALL INDIA RANK</span>
+                    <h2 style="font-size:24px; font-weight:900; margin:10px 0;" id="res-test-title">Result Summary</h2>
+                    <div class="metrics-grid" style="margin-top:16px;">
+                        <div class="metric-card violet-box">
+                            <div class="metric-val" style="color:#7C3AED;" id="res-score">0</div>
+                            <div class="metric-label">Total Score</div>
+                        </div>
+                        <div class="metric-card green-box">
+                            <div class="metric-val" style="color:#059669;" id="res-accuracy">0%</div>
+                            <div class="metric-label">Accuracy</div>
+                        </div>
+                        <div class="metric-card pink-box">
+                            <div class="metric-val" style="color:#EC4899;" id="res-air">#1</div>
+                            <div class="metric-label">Predicted AIR</div>
+                        </div>
+                    </div>
+                    <div id="res-section-breakdown" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin:14px 0; text-align:left;"></div>
+                    <div class="btn-row" style="justify-content:center;">
+                        <button type="button" class="btn-primary" onclick="exitCBTExam()">Back to All Tests</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <h3 style="font-size:17px; font-weight:900;">Complete Bilingual Solutions (सभी प्रश्नों के हल)</h3>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn-outline-pink" style="padding:6px 12px; font-size:11.5px;" onclick="filterSolutions('all')">All Qs</button>
+                            <button type="button" class="btn-outline-pink" style="padding:6px 12px; font-size:11.5px; background:#ECFDF5; color:#065F46; border-color:#6EE7B7;" onclick="filterSolutions('correct')">Correct ✓</button>
+                            <button type="button" class="btn-outline-pink" style="padding:6px 12px; font-size:11.5px;" onclick="filterSolutions('wrong')">Incorrect ✕</button>
+                            <button type="button" class="btn-outline-pink" style="padding:6px 12px; font-size:11.5px; background:#F3E8FF; color:#5B21B6; border-color:#C4B5FD;" onclick="filterSolutions('skipped')">Unattempted</button>
+                        </div>
+                    </div>
+                    <div id="res-solutions-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALS & TOAST ==================== -->
+    <div id="modal-sub" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-sub')">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="badge-pink">EXAM MASTER PRO PASSES</span>
+                <button type="button" onclick="closeModal('modal-sub')" style="background:#FCE7F3; width:32px; height:32px; border-radius:50%; font-weight:900; color:#BE185D;">✕</button>
+            </div>
+            <h3 style="font-size:22px; font-weight:900;">Select Your Membership Plan</h3>
+            <p style="font-size:13px; color:#475569; margin:4px 0 14px 0;">
+                Unlock all 2,200+ Full Mocks, PYQ Papers &amp; New Pattern 2026 Tests across all 11 Sarkari Exam categories.
+            </p>
+            <div class="plans-grid" id="modal-plans-grid"></div>
+        </div>
+    </div>
+
+    <div id="modal-google" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-google')">
+        <div class="modal-box" style="max-width:440px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="badge-violet">GOOGLE AUTH &amp; CLOUD SYNC</span>
+                <button type="button" onclick="closeModal('modal-google')" style="background:#F3E8FF; width:32px; height:32px; border-radius:50%; font-weight:900; color:#5B21B6;">✕</button>
+            </div>
+            <h3 style="font-size:20px; font-weight:900; margin-bottom:6px;">Continue with Google</h3>
+            <p style="font-size:13px; color:#475569; margin-bottom:14px;">Sign in with your Google Account to sync your All India Rank, Pro Membership, and test history across all devices.</p>
+
+            <button type="button" class="btn-primary" style="width:100%; margin-bottom:12px;" onclick="triggerFirebaseGoogleSignIn()">
+                <span class="google-pill-icon">G</span> Sign In with Google Account
+            </button>
+
+            <div style="text-align:center; font-size:11px; font-weight:800; color:#94A3B8; margin-bottom:10px;">— OR QUICK STUDENT ACCESS —</div>
+            <input type="text" id="student-name-input" class="input-field" style="margin-bottom:10px;" placeholder="Enter your full name" value="Aarav Verma">
+            <button type="button" class="btn-green" style="width:100%;" onclick="completeGoogleLogin()">
+                Continue as Student
+            </button>
+        </div>
+    </div>
+
+    <div id="toast-box" class="toast-banner hidden"></div>
+
+    <!-- Razorpay Official Checkout SDK (Loads asynchronously without blocking page render) -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+
+    <!-- Firebase Modular SDK (Auth + Firestore Real-Time Cloud Sync) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        window.FirebaseBridge = {
+            ready: false,
+            db: null,
+            auth: null,
+            user: null,
+            appId: typeof __app_id !== 'undefined' ? __app_id : 'exam-master-live',
+            async init() {
+                try {
+                    const savedCfg = JSON.parse(localStorage.getItem('em_prod_keys_v8') || 'null');
+                    const envCfg = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+                    const activeCfg = (savedCfg && savedCfg.apiKey) ? savedCfg : (window.PRODUCTION_CONFIG?.firebase?.apiKey ? window.PRODUCTION_CONFIG.firebase : envCfg);
+
+                    if (!activeCfg || !activeCfg.apiKey) {
+                        window.updateCloudBadge('2,200+ Tests • Ready (Local + Cloud Fallback)', false);
+                        return;
+                    }
+
+                    const app = initializeApp(activeCfg);
+                    this.auth = getAuth(app);
+                    this.db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(this.auth, __initial_auth_token);
+                    } else if (!this.auth.currentUser) {
+                        await signInAnonymously(this.auth).catch(() => {});
+                    }
+
+                    onAuthStateChanged(this.auth, (user) => {
+                        this.user = user;
+                        if (user && user.displayName) {
+                            window.applySignedInStudent(user.displayName, user.email || '');
+                        }
+                        if (user) {
+                            this.ready = true;
+                            window.updateCloudBadge('Live Cloud Sync Active • 50K Ready', true);
+                            this.attachRealtimeListeners();
+                        }
+                    });
+                } catch (err) {
+                    console.warn('Cloud fallback active:', err);
+                    window.updateCloudBadge('2,200+ Live Tests • Offline-First Ready', false);
+                }
+            },
+            attachRealtimeListeners() {
+                if (!this.db || !this.user) return;
+                const appId = this.appId;
+
+                // 1. Real-Time Sync for Admin-Created Custom Tests & Answer Key Mocks
+                const testsCol = collection(this.db, 'artifacts', appId, 'public', 'data', 'custom_mock_tests');
+                onSnapshot(testsCol, (snap) => {
+                    const cloudTests = [];
+                    snap.forEach((d) => cloudTests.push(d.data()));
+                    if (cloudTests.length > 0) {
+                        cloudTests.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        window.mergeCloudCustomTests(cloudTests);
+                    }
+                }, (err) => console.warn('Tests sync notice:', err));
+
+                // 2. Real-Time Sync for Subscription Plans (₹11 Popular & Custom Plans)
+                const plansDoc = doc(this.db, 'artifacts', appId, 'public', 'data', 'platform_settings', 'subscription_plans');
+                onSnapshot(plansDoc, (snap) => {
+                    if (snap.exists() && Array.isArray(snap.data().plans)) {
+                        window.mergeCloudPlans(snap.data().plans);
+                    }
+                }, (err) => console.warn('Plans sync notice:', err));
+
+                // 3. Real-Time Sync for All India Rank Leaderboard
+                const airCol = collection(this.db, 'artifacts', appId, 'public', 'data', 'air_leaderboard');
+                onSnapshot(airCol, (snap) => {
+                    const entries = [];
+                    snap.forEach((d) => entries.push(d.data()));
+                    if (entries.length > 0) {
+                        window.mergeCloudLeaderboard(entries);
+                    }
+                }, (err) => console.warn('AIR sync notice:', err));
+            },
+            async publishCustomTest(testObj) {
+                if (!this.ready || !this.db || !this.user) return;
+                try {
+                    const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'custom_mock_tests', testObj.id);
+                    await setDoc(ref, { ...testObj, createdAt: Date.now() });
+                } catch (e) { console.warn('Cloud test write skipped:', e); }
+            },
+            async syncSubscriptionPlans(plans) {
+                if (!this.ready || !this.db || !this.user) return;
+                try {
+                    const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'platform_settings', 'subscription_plans');
+                    await setDoc(ref, { plans, updatedAt: Date.now() });
+                } catch (e) { console.warn('Cloud plans write skipped:', e); }
+            },
+            async publishLeaderboardEntry(entry) {
+                if (!this.ready || !this.db || !this.user) return;
+                try {
+                    const id = 'air-' + Date.now() + '-' + Math.floor(Math.random() * 999);
+                    const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'air_leaderboard', id);
+                    await setDoc(ref, { ...entry, createdAt: Date.now() });
+                } catch (e) { console.warn('Cloud AIR write skipped:', e); }
+            },
+            async googlePopupSignIn() {
+                if (!this.auth) return false;
+                try {
+                    const provider = new GoogleAuthProvider();
+                    const res = await signInWithPopup(this.auth, provider);
+                    if (res && res.user) {
+                        window.applySignedInStudent(res.user.displayName || 'Aspirant', res.user.email || '');
+                        return true;
+                    }
+                } catch (e) {
+                    console.warn('Google popup fallback:', e);
+                }
+                return false;
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            window.FirebaseBridge.init();
+        });
+    </script>
+
+    <script>
+        /* ==================== 0. PRODUCTION CONFIG (PASTE YOUR LIVE KEYS HERE FOR GITHUB DEPLOY) ==================== */
+        window.PRODUCTION_CONFIG = {
+            razorpayKeyId: "", // Paste your Razorpay Live Key e.g. "rzp_live_xxxxxxxxxxxx"
+            firebase: {
+                apiKey: "",
+                authDomain: "",
+                projectId: "",
+                storageBucket: "",
+                messagingSenderId: "",
+                appId: ""
+            }
+        };
+
+        function getActiveRazorpayKey() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('em_prod_keys_v8') || 'null');
+                if (saved && saved.razorpayKeyId) return saved.razorpayKeyId;
+            } catch (e) {}
+            return window.PRODUCTION_CONFIG.razorpayKeyId || "";
+        }
+
+        function saveRuntimeProductionKeys() {
+            const rzp = document.getElementById('cfg-rzp-key').value.trim();
+            const apiKey = document.getElementById('cfg-fb-apikey').value.trim();
+            const authDomain = document.getElementById('cfg-fb-domain').value.trim();
+            const projectId = document.getElementById('cfg-fb-project').value.trim();
+            try {
+                localStorage.setItem('em_prod_keys_v8', JSON.stringify({
+                    razorpayKeyId: rzp,
+                    apiKey,
+                    authDomain,
+                    projectId
+                }));
+            } catch (e) {}
+            showToast('Saved Production Keys! Reconnecting Live Cloud & Razorpay...');
+            if (window.FirebaseBridge) window.FirebaseBridge.init();
+        }
+
+        function clearRuntimeProductionKeys() {
+            try { localStorage.removeItem('em_prod_keys_v8'); } catch (e) {}
+            document.getElementById('cfg-rzp-key').value = '';
+            document.getElementById('cfg-fb-apikey').value = '';
+            document.getElementById('cfg-fb-domain').value = '';
+            document.getElementById('cfg-fb-project').value = '';
+            showToast('Cleared custom keys. Running in default mode.');
+        }
+
+        function updateCloudBadge(text, isCloudLive) {
+            const el = document.getElementById('cloud-status-text');
+            if (el) el.textContent = text;
+        }
+
+        /* ==================== 1. 11 SARKARI EXAMS REGISTRY (200 TESTS EACH = 2,200+ TESTS) ==================== */
+        const SARKARI_EXAMS = [
+            { id: 'All', name: 'All 11 Exams', nameHi: 'सभी 11 परीक्षाएं', job: 'All Centre & State', dur: 60, qs: 100, pos: 2.0, neg: 0.5 },
+// ... existing code ... -->
+        // Load base 2,200 tests + any custom admin tests stored lightly in localStorage
+        let customAdminTests = JSON.parse(localStorage.getItem('em_custom_tests_v7') || '[]');
+        let mockTests = [...customAdminTests, ...create2200InitialTests()];
+        let cloudLeaderboardEntries = [];
+
+        function saveCustomTests() {
+            try { localStorage.setItem('em_custom_tests_v7', JSON.stringify(customAdminTests)); } catch (e) {}
+            mockTests = [...customAdminTests, ...create2200InitialTests()];
+            const el = document.getElementById('metric-tests-count');
+            if (el) el.textContent = mockTests.length.toLocaleString();
+        }
+
+        window.mergeCloudCustomTests = function(cloudList) {
+            const map = new Map();
+            cloudList.forEach(t => map.set(t.id, t));
+            customAdminTests.forEach(t => { if (!map.has(t.id)) map.set(t.id, t); });
+            customAdminTests = Array.from(map.values());
+            saveCustomTests();
+            renderExamButtons();
+            renderTestsCatalog();
+            renderAdminList();
+        };
+
+        window.mergeCloudPlans = function(cloudPlans) {
+            if (!cloudPlans || cloudPlans.length === 0) return;
+            subscriptionPlans = cloudPlans;
+            try { localStorage.setItem('em_plans_v7', JSON.stringify(subscriptionPlans)); } catch (e) {}
+            renderSubscriptionPlans();
+        };
+
+        window.mergeCloudLeaderboard = function(entries) {
+            cloudLeaderboardEntries = entries;
+            renderLeaderboard();
+        };
+
+        /* ==================== 6. SUBSCRIPTION PLANS STATE ==================== */
+        const DEFAULT_PLANS = [
+// ... existing code ... -->
+        function savePlans() {
+            try { localStorage.setItem('em_plans_v7', JSON.stringify(subscriptionPlans)); } catch (e) {}
+            renderSubscriptionPlans();
+            if (window.FirebaseBridge) window.FirebaseBridge.syncSubscriptionPlans(subscriptionPlans);
+        }
+
+        function renderSubscriptionPlans() {
+// ... existing code ... -->
+            testHistory.unshift({
+                title: activeCBTTest.title,
+                category: activeCBTTest.category,
+                score: `${score}/${maxScore}`,
+                accuracy: `${acc}%`,
+                air: `#${air}`
+            });
+            try { localStorage.setItem('em_hist_v7', JSON.stringify(testHistory)); } catch (e) {}
+
+            if (window.FirebaseBridge) {
+                window.FirebaseBridge.publishLeaderboardEntry({
+                    rank: `#${air.toLocaleString()}`,
+                    name: studentName ? `${studentName} (Live)` : 'Aspirant (Live)',
+                    exam: activeCBTTest.category,
+                    score: `${score} / ${maxScore}`,
+                    acc: `${acc}%`,
+                    rawPct: parseFloat(score) / parseFloat(maxScore)
+                });
+            }
+
+            filterSolutions('all');
+            document.getElementById('cbt-active-view').classList.add('hidden');
+            document.getElementById('cbt-result-view').classList.remove('hidden');
+        }
+// ... existing code ... -->
+        /* ==================== 9. ADMIN TABS, AI BUILDER & ANSWER KEY CONVERTER ==================== */
+        function switchAdminTab(tab) {
+            ['ai', 'anskey', 'subs', 'manage', 'deploy'].forEach(t => {
+                document.getElementById(`admview-${t}`).classList.add('hidden');
+                document.getElementById(`admtab-${t}`).classList.remove('active');
+            });
+            document.getElementById(`admview-${tab}`).classList.remove('hidden');
+            document.getElementById(`admtab-${tab}`).classList.add('active');
+            if (tab === 'manage') renderAdminList();
+            if (tab === 'subs') renderSubscriptionPlans();
+            if (tab === 'deploy') {
+                try {
+                    const saved = JSON.parse(localStorage.getItem('em_prod_keys_v8') || 'null');
+                    if (saved) {
+                        document.getElementById('cfg-rzp-key').value = saved.razorpayKeyId || '';
+                        document.getElementById('cfg-fb-apikey').value = saved.apiKey || '';
+                        document.getElementById('cfg-fb-domain').value = saved.authDomain || '';
+                        document.getElementById('cfg-fb-project').value = saved.projectId || '';
+                    }
+                } catch (e) {}
+            }
+        }
+
+        let selectedAIPaperType = 'pyq';
+// ... existing code ... -->
+            customAdminTests.unshift(newTest);
+            saveCustomTests();
+            renderAdminList();
+            if (window.FirebaseBridge) window.FirebaseBridge.publishCustomTest(newTest);
+            if (!silent) {
+                showToast(`✨ Published "${title}" with 100% unique questions!`);
+            }
+        }
+// ... existing code ... -->
+            customAdminTests.unshift(newTest);
+            saveCustomTests();
+            renderAdminList();
+            if (window.FirebaseBridge) window.FirebaseBridge.publishCustomTest(newTest);
+            showToast(`🔑 Converted ${parsedQuestions.length} Answer Key Qs into live Bilingual CBT Mock!`);
+        }
+
+        function renderAdminList() {
+// ... existing code ... -->
+        function toggleTestFreeProById(id) {
+            const target = mockTests.find(t => t.id === id);
+            if (target) {
+                target.isFree = !target.isFree;
+                renderAdminList();
+                renderTestsCatalog();
+                if (window.FirebaseBridge && customAdminTests.some(c => c.id === id)) {
+                    window.FirebaseBridge.publishCustomTest(target);
+                }
+                showToast(`Updated access to ${target.isFree ? 'FREE' : 'PRO PASS'}`);
+            }
+        }
+
+        /* ==================== 10. LEADERBOARD, DASHBOARD, RAZORPAY & GOOGLE AUTH ==================== */
+        function renderLeaderboard() {
+            const defaultToppers = [
+                { rank: '#1', name: 'Ananya Mishra (Prayagraj)', exam: 'SSC CGL', score: '188.5 / 200', acc: '96.5%' },
+                { rank: '#2', name: 'Rohan Yadav (Lucknow)', exam: 'UP Police', score: '276.0 / 300', acc: '94.0%' },
+                { rank: '#3', name: 'Priya Kumari (Patna)', exam: 'RRB NTPC', score: '91.33 / 100', acc: '93.8%' },
+                { rank: '#4', name: 'Vikram Singh (Jaipur)', exam: 'SSC GD', score: '149.5 / 160', acc: '95.0%' },
+                { rank: '#5', name: 'Sneha Verma (Varanasi)', exam: 'CTET / UPTET', score: '139 / 150', acc: '92.6%' },
+                { rank: '#6', name: 'Karan Chauhan (Delhi)', exam: 'Delhi Police', score: '89.75 / 100', acc: '92.0%' },
+                { rank: '#7', name: 'Aditya Rathore (Dehradun)', exam: 'Defence NDA/CDS', score: '228.5 / 250', acc: '94.2%' }
+            ];
+            const combined = [...cloudLeaderboardEntries, ...defaultToppers].slice(0, 15);
+            document.getElementById('leaderboard-tbody').innerHTML = combined.map(r => `
+                <tr>
+                    <td><span class="badge-pink">${r.rank}</span></td>
+                    <td style="font-weight:800;">${r.name}</td>
+                    <td><span class="badge-violet">${r.exam}</span></td>
+                    <td style="font-weight:900; color:#059669;">${r.score}</td>
+                    <td style="font-weight:800;">${r.acc}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderDashboard() {
+// ... existing code ... -->
+        function openModal(id) {
+            if (id === 'modal-sub') renderSubscriptionPlans();
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function finalizeProActivation(planName, price, period, paymentId = 'INSTANT-PASS') {
+            isPro = true;
+            activePlanLabel = `${planName} (₹${price}${period})`;
+            try {
+                localStorage.setItem('em_pro_v7', 'true');
+                localStorage.setItem('em_plan_lbl_v7', activePlanLabel);
+            } catch (e) {}
+            document.getElementById('btn-hero-sub').innerHTML = `✅ Pro Active (${activePlanLabel})`;
+            document.getElementById('dash-plan-status').textContent = `Plan: ${activePlanLabel} — All 2,200+ Tests Unlocked (${paymentId})`;
+            closeModal('modal-sub');
+            renderSubscriptionPlans();
+            renderTestsCatalog();
+            showToast(`🎉 ${activePlanLabel} Activated! All 2,200+ tests unlocked.`);
+        }
+
+        function activateProPass(planName = 'Monthly Pass', price = 11, period = '/ month') {
+            const rzpKey = getActiveRazorpayKey();
+            if (rzpKey && typeof window.Razorpay !== 'undefined') {
+                closeModal('modal-sub');
+                const options = {
+                    key: rzpKey,
+                    amount: price * 100, // Amount in paise (₹11 = 1100 paise)
+                    currency: "INR",
+                    name: "Exam Master",
+                    description: `${planName} (${price}${period})`,
+                    theme: { color: "#EC4899" },
+                    prefill: { name: studentName || "Exam Master Student" },
+                    handler: function (response) {
+                        finalizeProActivation(planName, price, period, response.razorpay_payment_id || 'RZP-PAID');
+                    }
+                };
+                try {
+                    const rzp = new window.Razorpay(options);
+                    rzp.open();
+                    return;
+                } catch (e) {
+                    console.warn('Razorpay fallback:', e);
+                }
+            }
+            // Instant activation fallback when Razorpay key is not configured yet
+            finalizeProActivation(planName, price, period, 'DEMO-PRO');
+        }
+
+        window.applySignedInStudent = function(name, email) {
+            studentName = name;
+            try { localStorage.setItem('em_user_v7', name); } catch (e) {}
+            const lbl = document.getElementById('lbl-google');
+            if (lbl) lbl.textContent = `Hi, ${name}`;
+            closeModal('modal-google');
+        };
+
+        async function triggerFirebaseGoogleSignIn() {
+            if (window.FirebaseBridge && window.FirebaseBridge.auth) {
+                const ok = await window.FirebaseBridge.googlePopupSignIn();
+                if (ok) {
+                    showToast(`Signed in with Google as ${studentName}!`);
+                    return;
+                }
+            }
+            completeGoogleLogin();
+        }
+
+        function completeGoogleLogin() {
+            const val = document.getElementById('student-name-input').value.trim() || 'Aarav Verma';
+            window.applySignedInStudent(val, '');
+            showToast(`Welcome back, ${val}!`);
+        }
+
+        function showToast(msg) {
+// ... existing code ... -->
